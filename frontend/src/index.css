@@ -1,0 +1,264 @@
+@font-face {
+  font-family: "Frutiger Next LT";
+  /* woff2 = mesma fonte (mesmas medidas), compactada: 37 KB em vez de 123 KB */
+  src: url("./assets/fonts/frutigernext-lt-regular.woff2") format("woff2"),
+    url("./assets/fonts/frutigernext-lt-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Frutiger Next LT";
+  src: url("./assets/fonts/frutigernext-lt-bold.woff2") format("woff2"),
+    url("./assets/fonts/frutigernext-lt-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core surface */
+    --background: 36 25% 95%; /* off-white quente #F5F1EA */
+    --foreground: 0 0% 4%; /* preto carvão */
+
+    --surface: 0 0% 100%;
+    --surface-elevated: 36 20% 92%;
+
+    /* Brand */
+    --brand: 351 85% 42%; /* vermelho Ravanello #C8102E */
+    --brand-foreground: 0 0% 100%;
+    --brand-deep: 351 85% 28%;
+    --brand-glow: 351 90% 55%;
+
+    /* Industrial neutrals */
+    --carbon: 0 0% 4%; /* preto carvão profundo */
+    --carbon-foreground: 36 25% 95%;
+    --steel: 0 0% 23%; /* cinza aço */
+    --steel-foreground: 0 0% 95%;
+    --ash: 0 0% 45%;
+    --bone: 36 25% 88%;
+
+    /* Premium accent */
+    --gold: 35 38% 54%; /* dourado discreto #B8935A */
+    --gold-foreground: 0 0% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+
+    --primary: 0 0% 4%;
+    --primary-foreground: 36 25% 95%;
+
+    --secondary: 36 20% 90%;
+    --secondary-foreground: 0 0% 4%;
+
+    --muted: 36 15% 88%;
+    --muted-foreground: 0 0% 35%;
+
+    --accent: 351 85% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 351 85% 42%;
+
+    --radius: 0;
+
+    /* Typography */
+    --font-display: "Frutiger Next LT", arial, sans-serif;
+    /* --font-body: 'Inter Tight', -apple-system, sans-serif; */
+    --font-body: "Frutiger Next LT", arial, sans-serif;
+    /* --font-mono: 'JetBrains Mono', monospace; */
+    --font-mono: "Frutiger Next LT", arial, sans-serif;
+
+    /* Gradients */
+    --gradient-carbon: linear-gradient(
+      180deg,
+      hsl(0 0% 4%) 0%,
+      hsl(0 0% 8%) 100%
+    );
+    --gradient-brand: linear-gradient(
+      135deg,
+      hsl(var(--brand-deep)) 0%,
+      hsl(var(--brand)) 100%
+    );
+    --gradient-fade-bottom: linear-gradient(
+      180deg,
+      transparent 0%,
+      hsl(0 0% 4% / 0.85) 70%,
+      hsl(0 0% 4%) 100%
+    );
+    --gradient-fade-right: linear-gradient(
+      90deg,
+      hsl(0 0% 4% / 0.95) 0%,
+      hsl(0 0% 4% / 0.4) 60%,
+      transparent 100%
+    );
+
+    /* Shadows */
+    --shadow-industrial: 0 30px 60px -20px hsl(0 0% 0% / 0.4);
+    --shadow-brand: 0 20px 50px -15px hsl(var(--brand) / 0.5);
+    --shadow-edge: inset 0 -1px 0 hsl(0 0% 0% / 0.08);
+
+    /* Motion */
+    --ease-industrial: cubic-bezier(0.65, 0, 0.35, 1);
+    --transition-base: 400ms var(--ease-industrial);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    font-feature-settings: normal;
+  }
+
+  /* Só existem os arquivos Regular (400) e Bold (700) da Frutiger.
+     Impede o navegador de inventar itálico/negrito "falsos" inclinando ou
+     engrossando as letras — qualquer texto usa só os estilos reais da fonte. */
+  html {
+    font-synthesis: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: hsl(var(--brand));
+    color: hsl(var(--brand-foreground));
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .container-edge {
+    @apply mx-auto px-6 md:px-12 lg:px-20;
+    max-width: 1600px;
+  }
+
+  /* Display headings — heritage industrial */
+  .heading-mega {
+    font-family: var(--font-display);
+    font-weight: 400;
+    /*font-style: italic;*/
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    /* Limitado também pela ALTURA da tela, para o título não subir até o menu */
+    font-size: clamp(3rem, min(12vw, 14.5vh), 11rem);
+  }
+
+  /* Banners (PageHero): título e números escalam pela largura E pela altura,
+     para que título + descrição + números caibam na tela sem rolar. */
+  .hero-title {
+    font-size: clamp(2.25rem, min(6.5vw, 7.5vh), 6rem);
+    line-height: 1;
+    /* Linhas com tamanhos equilibrados quando o texto quebra sozinho (celular) */
+    text-wrap: balance;
+  }
+
+  .hero-description {
+    font-size: clamp(1rem, 2.3vh, 1.25rem);
+  }
+
+  .hero-stat {
+    font-size: clamp(2.25rem, min(5vw, 6vh), 4.5rem);
+  }
+
+  .heading-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .heading-section {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .eyebrow {
+    @apply font-mono uppercase tracking-[0.25em] text-xs;
+  }
+
+  /* Industrial divider */
+  .rule {
+    @apply h-px w-full bg-foreground/15;
+  }
+
+  .rule-brand {
+    @apply h-[2px] w-12 bg-brand;
+  }
+
+  /* Buttons — industrial */
+  .btn-primary {
+    @apply inline-flex items-center gap-3 bg-foreground text-background px-8 py-4 font-mono uppercase text-xs tracking-[0.2em] transition-all hover:bg-brand hover:gap-5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-3 border border-foreground/30 text-foreground px-8 py-4 font-mono uppercase text-xs tracking-[0.2em] transition-all hover:border-brand hover:text-brand hover:gap-5;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center gap-3 border border-background/30 text-background px-8 py-4 font-mono uppercase text-xs tracking-[0.2em] transition-all hover:border-brand hover:bg-brand hover:gap-5;
+  }
+
+  /* Reveal on scroll helper */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 900ms var(--ease-industrial),
+      transform 900ms var(--ease-industrial);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Controles e textos do Google Maps ("Mapa/Satélite", créditos, escala,
+   atalhos do teclado) usam a fonte do Google por padrão; aqui usam a do site. */
+.mapa-fonte-site,
+.mapa-fonte-site * {
+  font-family: var(--font-body) !important;
+  font-style: normal !important;
+}
+
+/* O Google usa peso 500 no botão "Mapa"; a Frutiger só tem Regular e Bold. */
+.mapa-fonte-site [style*="font-weight: 500"],
+.mapa-fonte-site button {
+  font-weight: 400 !important;
+}
+

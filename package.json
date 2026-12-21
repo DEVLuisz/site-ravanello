@@ -1,0 +1,14 @@
+{
+  "name": "grupo-ravanello-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site do Grupo Ravanello: frontend React (Vite) servido pelo backend Express.",
+  "main": "backend/server/src/app.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm ci --prefix frontend --include=dev && npm run build --prefix frontend && npm ci --prefix backend --omit=dev",
+    "start": "node backend/server/src/app.js"
+  }
+}
